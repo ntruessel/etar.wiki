@@ -34,6 +34,10 @@ Parser for headers in the ustar header format
 ### PAX_HEADER_PARSER
 Parser for headers in the pax header format. Since the pax header format can contain arbitrary metadata, all metadata that is unsupported is ignored (for supported metatdata see [`TAR_HEADER`](#tar_header))
 
+# Archiving
+## ARCHIVABLE
+`ARCHIVABLE` provides an interface for archivable objects. Each `ARCHIVABLE` has to define a function that writes its content to a `MANAGED_POINTER`. So `ARCHIVABLE` is a superclass for wrappers that allow to archive arbitrary objects
+
 # Miscellaneous
 ## OCTAL_UTILS
 * Provides utilities for converting numeric types to strings in octal representation
