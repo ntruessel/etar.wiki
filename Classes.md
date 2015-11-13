@@ -26,17 +26,20 @@ An effective `TAR_HEADER_WRITER` subclass that writes a `TAR_HEADER` in the usta
 An effective `TAR_HEADER_WRITER` subclass that writes a `TAR_HEADER` in the pax-format. This overcomes the ustar limitations at the cost of an additional header + payload.
 
 ## TAR_HEADER_PARSER
-`TAR_HEADER_PARSER` provides an interface for classes that are able to parse `TAR_HEADER` objects from a `MANAGED_POINTER`.
+`TAR_HEADER_PARSER` provides an interface for classes that are able to parse `TAR_HEADER` objects from a `MANAGED_POINTER`. Since encoded header information can be of arbitrary size (e.g. pax extended headers), this contains a flag that indicates whether the current parsing step has finished.
 
 ### USTAR_HEADER_PARSER
-Parser for headers in the ustar header format
+Parser for headers in the ustar header format. Since ustar headers are always only one block, the mentioned flag is always `True`
 
 ### PAX_HEADER_PARSER
 Parser for headers in the pax header format. Since the pax header format can contain arbitrary metadata, all metadata that is unsupported is ignored (for supported metatdata see [`TAR_HEADER`](#tar_header))
 
 # Archiving
 ## ARCHIVABLE
-`ARCHIVABLE` provides an interface for archivable objects. Each `ARCHIVABLE` has to define a function that writes its content to a `MANAGED_POINTER`. So `ARCHIVABLE` is a superclass for wrappers that allow to archive arbitrary objects
+`ARCHIVABLE` provides an interface for archivable objects. Each `ARCHIVABLE` subclass has to define a function that writes its content to a `MANAGED_POINTER`. So `ARCHIVABLE` is a superclass for wrappers that allow to archive arbitrary objects.
+
+## UNARCHIVER
+`UNARCHIVER` provicdes an interface for a facility that allows unarchiving a certain type of archive entries. Each subclass has to define a function that accepts a `MANAGED_POINTER` and unarchives it (e.g. by storing the payload to some internal attribute, writing it to disk, ignoring it ...). Since we do not know the size of the area that has to be unarchived in advance (by reading the header we could get some hints), each `UNARCHIVER` has to set a flag that indicates whether it finished the current unarchiving step. As long as this flag is not set, the facility holding the whole archive should hand the `UNARCHIVER` the next block of data (in a `MANAGED_POINTER`).
 
 # Miscellaneous
 ## OCTAL_UTILS
