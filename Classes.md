@@ -1,0 +1,48 @@
+# Header
+## TAR_HEADER
+`TAR_HEADER` abstracts the information a tar header contains. These are
+* Filename
+* Permissions
+* Type
+* Size
+* Name of link target
+* Last modification time
+* User ID and name
+* Group ID and name
+* Major device node number
+* Minor device node number
+
+Note that some of these fields make only sense for certains filetypes
+
+## TAR_HEADER_WRITER
+`TAR_HEADER_WRITER` provides an interface for classes that are able to write `TAR_HEADER` objects to a `MANAGED_POINTER`. The reason to choose `MANAGED_POINTER` over `FILE` is, that this provides more flexibility (e.g. in-memory archiving)
+
+### USTAR_HEADER_WRITER
+An effective `TAR_HEADER_WRITER` subclass that writes a `TAR_HEADER` in the ustar-format. This has some implications, including
+* Filenames must be shorter that 255 characters (256 under special conditions)
+* Link target names must be shorter than 100 characters
+
+### PAX_HEADER_WRITER
+An effective `TAR_HEADER_WRITER` subclass that writes a `TAR_HEADER` in the pax-format. This overcomes the ustar limitations at the cost of an additional header + payload.
+
+## TAR_HEADER_PARSER
+`TAR_HEADER_PARSER` provides an interface for classes that are able to parse `TAR_HEADER` objects from a `MANAGED_POINTER`.
+
+### USTAR_HEADER_PARSER
+Parser for headers in the ustar header format
+
+### PAX_HEADER_PARSER
+Parser for headers in the pax header format. Since the pax header format can contain arbitrary metadata, all metadata that is unsupported is ignored (for supported metatdata see [`TAR_HEADER`](#tar_header))
+
+# Miscellaneous
+## OCTAL_UTILS
+* Provides utilities for converting numeric types to strings in octal representation
+* Provides utilities for converting strings that contain the representation of octal numerals to numeric types
+* Provides some utilities for prepending `'0'` characters to a string, truncate them and counting them
+
+## TAR_CONST
+* Contains all constants that are defined and used by the tar standard
+  * Offsets and lengths of header fields
+  * Block size
+  * Typeflags 
+  * Bitmasks for filemode
