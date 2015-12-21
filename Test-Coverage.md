@@ -16,20 +16,21 @@ This page is for bookkeeping, which features / classes have untested features. S
 - [ ] finished_writing
 
 ## OCTAL_UTILS
+Tested by OCTAL_UTILS_TEST_SET
 
 - [ ] is_octal_natural_16_string
 - [ ] is_octal_natural_32_string
 - [ ] is_octal_natural_64_string
-- [ ] octal_string_to_natural_16
-- [ ] octal_string_to_natural_32
-- [ ] octal_string_to_natural_64
-- [ ] natural_16_to_octal_string
-- [ ] natural_32_to_octal_string
-- [ ] natural_64_to_octal_string
-- [ ] natural_8_to_octal_character
-- [ ] leading_zeros_count
-- [ ] truncate_leading_zeros
-- [ ] pad
+- [x] octal_string_to_natural_16
+- [x] octal_string_to_natural_32
+- [x] octal_string_to_natural_64
+- [x] natural_16_to_octal_string
+- [x] natural_32_to_octal_string
+- [x] natural_64_to_octal_string
+- [x] natural_8_to_octal_character
+- [x] leading_zeros_count
+- [x] truncate_leading_zeros
+- [x] pad
 
 ## TAR_CONST
 
