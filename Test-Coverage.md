@@ -9,9 +9,9 @@ This page is for bookkeeping, which features / classes have untested features. S
 ### FILE_ARCHIVABLE
 
 - [ ] write_block_to_managed_pointer
-- [ ] write_block_to_new_managed_pointer (inherited)
+- [ ] write_block_to_new_managed_pointer
 - [ ] write_to_managed_pointer
-- [ ] write_to_new_managed_pointer (inherited)
+- [x] write_to_new_managed_pointer
 - [ ] required_space
 - [ ] finished_writing
 
