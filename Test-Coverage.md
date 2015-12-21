@@ -1,0 +1,85 @@
+# Test Coverage
+This page is for bookkeeping, which features / classes have untested features. Some of them are exported to NONE or features of a deferred class. They are listed here anyway.
+
+## ARCHIVABLE
+
+- [ ] needed_blocks
+- [ ] pad
+
+### FILE_ARCHIVABLE
+
+- [ ] write_block_to_managed_pointer
+- [ ] write_block_to_new_managed_pointer (inherited)
+- [ ] write_to_managed_pointer
+- [ ] write_to_new_managed_pointer (inherited)
+- [ ] required_space
+- [ ] finished_writing
+
+## OCTAL_UTILS
+
+- [ ] is_octal_natural_16_string
+- [ ] is_octal_natural_32_string
+- [ ] is_octal_natural_64_string
+- [ ] octal_string_to_natural_16
+- [ ] octal_string_to_natural_32
+- [ ] octal_string_to_natural_64
+- [ ] natural_16_to_octal_string
+- [ ] natural_32_to_octal_string
+- [ ] natural_64_to_octal_string
+- [ ] natural_8_to_octal_character
+- [ ] leading_zeros_count
+- [ ] truncate_leading_zeros
+- [ ] pad
+
+## TAR_CONST
+
+No features
+
+## TAR_HEADER
+
+- [ ] is_setuid / set_setuid
+- [ ] is_setgid / set_setgid
+- [ ] is_user_readable / set_user_readable
+- [ ] is_user_writable / set_user_writable
+- [ ] is_user_executable / set_user_executable
+- [ ] is_group_readable / set_group_readable
+- [ ] is_group_writable / set_group_writable
+- [ ] is_group_executable / set_group_executable
+- [ ] is_other_readable / set_other_readable
+- [ ] is_other_writable / set_other_writable
+- [ ] is_other_executable / set_other_executable
+- [ ] filename / set_filename
+- [ ] mode / set_mode
+- [ ] user_id / set_user_id
+- [ ] group_id / set_group_id
+- [ ] size / set_size
+- [ ] mtime / set_mtime
+- [ ] typeflag / set_typflag
+- [ ] linkname / set_linkname
+- [ ] user_name / set_user_name
+- [ ] group_name / set_group_name
+- [ ] device_major / set_device_major
+- [ ] device_minor / set_device_minor
+- [ ] set_from_fileinfo
+
+## TAR_HEADER_PARSER
+
+- [ ] parse_string
+
+### USTAR_HEADER_PARSER
+
+- [ ] parse_block
+- [ ] verify_checksum
+
+## TAR_HEADER_WRITER
+
+### USTAR_HEADER_WRITER
+
+- [ ] write_to_managed_pointer
+- [ ] write_to_new_managed_pointer
+- [ ] required_space
+- [ ] can_write
+- [ ] put_string
+- [ ] put_natural
+- [ ] put_checksum
+- [ ] unify_path
