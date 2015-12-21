@@ -68,18 +68,21 @@ No features
 - [ ] parse_string
 
 ### USTAR_HEADER_PARSER
+Tested by USTAR_HEADER_TEST_SET
 
-- [ ] parse_block
+- [x] parsing_finished
+- [x] parse_block
 - [ ] verify_checksum
 
 ## TAR_HEADER_WRITER
 
 ### USTAR_HEADER_WRITER
+Tested by USTAR_HEADER_TEST_SET
 
 - [ ] write_to_managed_pointer
-- [ ] write_to_new_managed_pointer
-- [ ] required_space
-- [ ] can_write
+- [x] write_to_new_managed_pointer
+- [x] required_space
+- [x] can_write
 - [ ] put_string
 - [ ] put_natural
 - [ ] put_checksum
