@@ -43,7 +43,7 @@ Parser for headers in the pax header format. Since the pax header format can con
 the `unarchive_block` feature that takes a block (a `MANAGED_POINTER`) and unarchives it (doing nothing for archive entries that are header only), `can_unarchive` which indicates whether this class can unarchive payload blocks that belong to the given header and `do_internal_initialization` which can be used to initialize all internally used attributes (but nothing else).
 
 ### How to use it
-Given a large archive, one first has to parse the header. If the header can be unarchived by the given `UNARCHIVER` (test it with `can_unarchive`) a client calls `initialize` which will then initialize it (e.g. open a file for writing). Now the client passes the payload blockwise to the `UNARCHIVER` which will unarchive it (for files it will just write it to the file) until the `unarchiving_finished` flag becomes `True`. Now the client can continue with the next entry in the archive.
+Given a large archive, one first has to parse the header. If the header can be unarchived by the given `UNARCHIVER` (test it with `can_unarchive`) a client calls `initialize` which will e.g. open a file for writing or do other necessary steps that need to be done before payload can be unarchived. Now the client passes the payload blockwise to the `UNARCHIVER` which will unarchive it (for files it will just write it to the file) until the `unarchiving_finished` flag becomes `True`. Now the client can continue with the next entry in the archive.
 
 # Miscellaneous
 ## OCTAL_UTILS
