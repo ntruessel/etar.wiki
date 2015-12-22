@@ -7,6 +7,7 @@ This page is for bookkeeping, which features / classes have untested features. S
 - [ ] pad
 
 ### FILE_ARCHIVABLE
+Tested by ARCHIVABLE_TEST_SET
 
 - [ ] write_block_to_managed_pointer
 - [ ] write_block_to_new_managed_pointer
