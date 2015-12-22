@@ -39,7 +39,11 @@ Parser for headers in the pax header format. Since the pax header format can con
 `ARCHIVABLE` provides an interface for archivable objects. Each `ARCHIVABLE` subclass has to define a function that writes its content to a `MANAGED_POINTER`. So `ARCHIVABLE` is a superclass for wrappers that allow to archive arbitrary objects.
 
 ## UNARCHIVER
-`UNARCHIVER` provicdes an interface for a facility that allows unarchiving a certain type of archive entries. Each subclass has to define a function that accepts a `MANAGED_POINTER` and unarchives it (e.g. by storing the payload to some internal attribute, writing it to disk, ignoring it ...). Since we do not know the size of the area that has to be unarchived in advance (by reading the header we could get some hints), each `UNARCHIVER` has to set a flag that indicates whether it finished the current unarchiving step. As long as this flag is not set, the facility holding the whole archive should hand the `UNARCHIVER` the next block of data (in a `MANAGED_POINTER`).
+`UNARCHIVER` serves as a common ancestor of classes that allow to unarchive payload. Each subclass has to implement
+the `unarchive_block` feature that takes a block (a `MANAGED_POINTER`) and unarchives it (doing nothing for archive entries that are header only), `can_unarchive` which indicates whether this class can unarchive payload blocks that belong to the given header and `do_internal_initialization` which must initialize all internally used attributes (but nothing else).
+
+### How to use it
+Given a large archive, one first has to parse the header. If the header can be unarchived by the given `UNARCHIVER` a client calls `initialize` which will then initialize it (e.g. open a file for writing). Now the client passes the payload blockwise to the `UNARCHIVER` which will unarchive it (for files it will just write it to the file) until the `unarchiving_finished` flag becomes `True`. Now the client can continue with the next entry in the archive.
 
 # Miscellaneous
 ## OCTAL_UTILS
