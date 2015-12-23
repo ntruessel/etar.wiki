@@ -19,9 +19,9 @@ Tested by ARCHIVABLE_TEST_SET
 ## OCTAL_UTILS
 Tested by OCTAL_UTILS_TEST_SET
 
-- [ ] is_octal_natural_16_string
-- [ ] is_octal_natural_32_string
-- [ ] is_octal_natural_64_string
+- [x] is_octal_natural_16_string
+- [x] is_octal_natural_32_string
+- [x] is_octal_natural_64_string
 - [x] octal_string_to_natural_16
 - [x] octal_string_to_natural_32
 - [x] octal_string_to_natural_64
