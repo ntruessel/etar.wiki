@@ -38,31 +38,32 @@ Tested by OCTAL_UTILS_TEST_SET
 No features
 
 ## TAR_HEADER
+Tested by TAR_HEADER_TEST_SET
 
-- [ ] is_setuid / set_setuid
-- [ ] is_setgid / set_setgid
-- [ ] is_user_readable / set_user_readable
-- [ ] is_user_writable / set_user_writable
-- [ ] is_user_executable / set_user_executable
-- [ ] is_group_readable / set_group_readable
-- [ ] is_group_writable / set_group_writable
-- [ ] is_group_executable / set_group_executable
-- [ ] is_other_readable / set_other_readable
-- [ ] is_other_writable / set_other_writable
-- [ ] is_other_executable / set_other_executable
-- [ ] filename / set_filename
-- [ ] mode / set_mode
-- [ ] user_id / set_user_id
-- [ ] group_id / set_group_id
-- [ ] size / set_size
-- [ ] mtime / set_mtime
-- [ ] typeflag / set_typflag
-- [ ] linkname / set_linkname
-- [ ] user_name / set_user_name
-- [ ] group_name / set_group_name
-- [ ] device_major / set_device_major
-- [ ] device_minor / set_device_minor
-- [ ] set_from_fileinfo
+- [x] is_setuid / set_setuid
+- [x] is_setgid / set_setgid
+- [x] is_user_readable / set_user_readable
+- [x] is_user_writable / set_user_writable
+- [x] is_user_executable / set_user_executable
+- [x] is_group_readable / set_group_readable
+- [x] is_group_writable / set_group_writable
+- [x] is_group_executable / set_group_executable
+- [x] is_other_readable / set_other_readable
+- [x] is_other_writable / set_other_writable
+- [x] is_other_executable / set_other_executable
+- [x] filename / set_filename
+- [x] mode / set_mode
+- [x] user_id / set_user_id
+- [x] group_id / set_group_id
+- [x] size / set_size
+- [x] mtime / set_mtime
+- [x] typeflag / set_typflag
+- [x] linkname / set_linkname
+- [x] user_name / set_user_name
+- [x] group_name / set_group_name
+- [x] device_major / set_device_major
+- [x] device_minor / set_device_minor
+- [x] set_from_fileinfo
 
 ## TAR_HEADER_PARSER
 
