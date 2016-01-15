@@ -1,4 +1,4 @@
-## Archives
+### Archives
 
 The etar library uses the [pax][posix08/pax] and [ustar][posix08/pax] format for its archives. This section contains a tiny summary of these formats.
 
@@ -6,8 +6,7 @@ An archive ultimately is a series of blocks, each block consisting of 512 bytes.
 
 Space for a schematic
 
-Header blocks
--------------
+#### Header blocks
 
 Header blocks contain metadata about the following payload blocks, like for example:
 * filename
@@ -17,8 +16,7 @@ Header blocks contain metadata about the following payload blocks, like for exam
 and more. For a detailed description of the header format see [the corresponding section in the pax specification][posix08/pax-ustar header]
 
 
-Errors
-======
+### Errors
 
 TODO
 
