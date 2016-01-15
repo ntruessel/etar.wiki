@@ -1,0 +1,36 @@
+`UNARCHIVER` is the central piece for unarchiving. `ARCHIVE` will parse the header and search for the last registered (!) `UNARCHIVER` that can unarchive the payload that belongs to the header (using the `can_unarchvive` feature). This unarchiver will then be initialized with the header and be passed blocks until it indicates that unarchiving finished.
+
+### FILE_UNARCHIVER
+`FILE_UNARCHIVER` accepts all header that have a typeflag for a regular file ('0' and '%U'). It will create a `RAW_FILE` and copy all payload blocks to it, until `size` bytes are written (`size` as given by the header). Additionally it will try to set the metadata according to the header information.
+
+### DIRECTORY_UNARCHIVER
+`DIRECTORY_UNARCHIVER` accepts all headers that have the directory typeflag ('5'). It will creat a new directory and try to set the metadata according to the header.
+
+### SKIP_UNARCHIVER
+`SKIP_UNARCHIVER` accepts all headers and skips their payload without doing anything. It is used as a fallback by `ARCHIVE`.
+
+### Implementing a Custom UNARCHIVER
+To implement a custom `UNARCHIVER`, one has to implement the following features. Additionally one can find some custom `UNARCHIVER`s in the example directory (minipax's `HEADER_SAVE_UNARCHIVER` and tar_ls' `HEADER_PRINT_UNARCHIVER`).
+
+#### Creation Procedures
+All creation procedures have to call `default_create`. In case `default_create` is redefined, it has to be called using `Precursor`
+
+#### required_blocks
+`required_blocks: INTEGER`
+
+Has to return the number of blocks that are required to unarchive the payload that belongs to this header.
+
+#### can_unarchive
+`can_unarchive (a_header: TAR_HEADER): BOOLEAN`
+
+Indicates whether `a_header` can be unarchived by this `UNARCHIVER`. This is the function, `ARCHIVABLE` uses to determine, which `UNARCHIVER` to use.
+
+#### unarchive_block
+`unarchive_block (a_block: MANAGED_POINTER; a_pos: INTEGER)`
+
+Takes a block and unarchives its contents. The blocks starts at `a_pos`. This feature unarchives at most `{TAR_CONST}.tar_block_size` bytes. It has to increase `unarchived_blocks` by one.
+
+#### do_internal_initialization
+`do_internal_initialization`
+
+Initialize internal structures (only the new ones). It is called by `initialize`.
