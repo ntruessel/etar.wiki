@@ -41,12 +41,11 @@ typeflag
 
 Indicates what payload type this header follows. These values are standardized:
 
+Flag    | Description
+:------:|----------------------------------------------------------------------------------------------
 '0'     | Regular files ('%U' is allowed for backward compatibility but should not be used any longer)
--------------------------------------------------------------------------------------------------------
 '1'     | Hardlink (only allowed if the content / link target is archived as well)
--------------------------------------------------------------------------------------------------------
 '2'     | Symlink
--------------------------------------------------------------------------------------------------------
 '3'     | Character special device
 '4'     | Block special device
 '5'     | Directory
