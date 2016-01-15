@@ -60,9 +60,9 @@ Read next block from backend. If there are not enough bytes for a full block, an
 Last block that was read. This block has to be of size `{TAR_CONST}.tar_block_size`.
 
 #### write_block
-`write_block (a_block: MANAGED_POINTER)`
+`write_block (a_block: MANAGED_POINTER; a_pos: INTEGER)`
 
-Write `a_block` to backend (starting at index 0 of `a_block').
+Write `a_block` to backend (starting at index `a_pos` of `a_block').
 
 #### finalize
 `finalize`
