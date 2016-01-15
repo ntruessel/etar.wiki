@@ -23,5 +23,10 @@ Errors
 
 TODO
 
+### Utility Features
+
+When implementing custom `ARCHIVER`s and `UNARCHIVER`s one can use all features from `TAR_UTILS` (see [[TAR_UTILS]])
+
+
 [posix08/pax]: http://pubs.opengroup.org/onlinepubs/9699919799/utilities/pax.html
 [posix08/pax-ustar header]: http://pubs.opengroup.org/onlinepubs/9699919799/utilities/pax.html#tagtcjh_28
