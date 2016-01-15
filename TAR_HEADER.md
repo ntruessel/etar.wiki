@@ -42,7 +42,7 @@ typeflag
 Indicates what payload type this header follows. These values are standardized:
 
 Flag    | Description
-:------:|----------------------------------------------------------------------------------------------
+--------|----------------------------------------------------------------------------------------------
 '0'     | Regular files ('%U' is allowed for backward compatibility but should not be used any longer)
 '1'     | Hardlink (only allowed if the content / link target is archived as well)
 '2'     | Symlink
@@ -53,6 +53,31 @@ Flag    | Description
 '7'     | Files with some high-performance attribute (implementation defined, may treat as regular file)
 'A'-'Z' | Reserved for custom implementations
         | Everything else is reserved for further standardization
+
+linkname
+--------
+
+Target (pointee) of a link-type entry (empty/ignored otherwise)
+
+user_name
+---------
+
+Username of file owner
+
+group_name
+----------
+
+Groupname of file group
+
+device_major
+------------
+
+Device major number of special devices (block/character)
+
+device_minor
+------------
+
+Device minor number of special devices (block/character)
 
 
 [posix08/pax-ustar header]: http://pubs.opengroup.org/onlinepubs/9699919799/utilities/pax.html#tagtcjh_28
