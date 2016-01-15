@@ -17,60 +17,72 @@ If `default_create` is redefined, `Precursor` must be called. Every other creati
 
 open_read
 ---------
+`open_read`
 
 Open backend for read access. Reading should start from the beginning of the backend.
 
 open_write
 ----------
+`open_write`
 
 Open backend for write access. Writing should start from the beginning of the backend.
 
 close
 -----
+`close`
 
 Close backend
 
-archive_finished: BOOLEAN
--------------------------
+archive_finished
+----------------
+`archive_finished: BOOLEAN`
 
 Indicate whether the next two blocks contain the end of archive indicator (only zero bytes). Subsequent `read_block` calls should not skip these two blocks, but read them again (not necessarily from from the backend again, the implementation is free to cache the blocks). If an error occured (or occurs while checking for the end of archive indicator), there are not enough blocks available or the backend is closed, `archive_finished` should return `True` as well.
 
-block_ready: BOOLEAN
---------------------
+block_ready
+-----------
+`block_ready: BOOLEAN`
 
 Indicate whether there is a block available in `last_block`. If an error occured this should be `False`.
 
-is_readable: BOOLEAN
---------------------
+is_readable
+-----------
+`is_readable: BOOLEAN`
 
 Indicates whether this backend can be read from. On error this has to return `False`.
 
-is_writable: BOOLEAN
---------------------
+is_writable
+-----------
+`is_writable: BOOLEAN`
 
 Indicates whether this backend can be written to. On error this has to return `False`.
 
-is_closed: BOOLEAN
-------------------
+is_closed
+---------
+`is_closed: BOOLEAN`
 
 Indicates whether this backend is closed.
 
 read_block
 ----------
+`read_block`
 
 Read next block from backend. If there are not enough bytes for a full block, an error should be reported.
 
-last_block: MANAGED_POINTER
----------------------------
+last_block
+----------
+`last_block: MANAGED_POINTER`
 
 Last block that was read. This block has to be of size `{TAR_CONST}.tar_block_size`.
 
-write_block (a_block: MANAGED_POINTER)
---------------------------------------
+write_block
+-----------
+`write_block (a_block: MANAGED_POINTER)`
 
 Write `a_block` to backend (starting at index 0 of `a_block').
 
 finalize
 --------
+`finalize`
 
 Write end of archive indicator (two consecutive blocks of all zero bytes) and close backend.
