@@ -1,5 +1,4 @@
-Archives
-========
+## Archives
 
 The etar library uses the [pax][posix08/pax] and [ustar][posix08/pax] format for its archives. This section contains a tiny summary of these formats.
 
