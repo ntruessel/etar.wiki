@@ -1,44 +1,29 @@
 A `TAR_HEADER` instance contains all metadata archives store. This page is based on the [pax][posix08/pax-ustar header] specification (ustar interchange format part).
 
-Metadata
-========
+### Metadata
 
-filename
---------
-
+#### filename
 Path to the file. Absolute paths are allowed, but most implementations turn them into relative paths.
 
-mode
-----
-
+#### mode
 Traditional UNIX style file permissions (0777, 0644, ...)
 
-user_id
--------
-
+#### user_id
 User id of the file owner.
 
-group_id
---------
-
+#### group_id
 Group id of the file group.
 
-size
-----
-
+#### size
 For regular files this contains the size of the file in bytes. For etar purposes, this is 0 for all other cases. More details can be found in the [pax specification][posix08/pax-ustar header].
 
 For files, this value is used to calculate the number of payload blocks that will follow the header.
 
-mtime
------
-
+#### mtime
 Modification time of the file at archiving time. This value is measured in unix time (seconds since 00:00:00 UTC on 1 January 1970). The `time` library provides utilities to convert between time formats.
 
 
-typeflag
---------
-
+#### typeflag
 Indicates what payload type this header follows. These values are standardized:
 
 Flag    | Description
@@ -54,29 +39,19 @@ Flag    | Description
 'A'-'Z' | Reserved for custom implementations
         | Everything else is reserved for further standardization
 
-linkname
---------
-
+#### linkname
 Target (pointee) of a link-type entry (empty/ignored otherwise)
 
-user_name
----------
-
+#### user_name
 Username of file owner
 
-group_name
-----------
-
+#### group_name
 Groupname of file group
 
-device_major
-------------
-
+#### device_major
 Device major number of special devices (block/character)
 
-device_minor
-------------
-
+#### device_minor
 Device minor number of special devices (block/character)
 
 
