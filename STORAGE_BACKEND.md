@@ -1,0 +1,76 @@
+`STORAGE_BACKEND` provides an unified interface for different storage methods an archive could use. Currently the only implementation is `FILE_STORAGE_BACKEND`, but one could easily add support for in-memory archives.
+
+FILE_STOARGE_BACKEND
+====================
+
+This class provides support for archives that are stored on disk. A `FILE_STROAGE_BACKEND` intance is either created with `make_from_file` (providing a `FILE`) or with a filename, using `make_from_filename`. In case the referenced file does not exist, it will be created.
+
+Implementing a custom STORAGE_BACKEND
+=====================================
+
+To implement a custom `STORAGE_BACKEND`, one has to implement the following features:
+
+Creation procedures
+-------------------
+
+If `default_create` is redefined, `Precursor` must be called. Every other creation procedure should call `default_create`.
+
+open_read
+---------
+
+Open backend for read access. Reading should start from the beginning of the backend.
+
+open_write
+----------
+
+Open backend for write access. Writing should start from the beginning of the backend.
+
+close
+-----
+
+Close backend
+
+archive_finished: BOOLEAN
+-------------------------
+
+Indicate whether the next two blocks contain the end of archive indicator (only zero bytes). Subsequent `read_block` calls should not skip these two blocks, but read them again (not necessarily from from the backend again, the implementation is free to cache the blocks). If an error occured (or occurs while checking for the end of archive indicator), there are not enough blocks available or the backend is closed, `archive_finished` should return `True` as well.
+
+block_ready: BOOLEAN
+--------------------
+
+Indicate whether there is a block available in `last_block`. If an error occured this should be `False`.
+
+is_readable: BOOLEAN
+--------------------
+
+Indicates whether this backend can be read from. On error this has to return `False`.
+
+is_writable: BOOLEAN
+--------------------
+
+Indicates whether this backend can be written to. On error this has to return `False`.
+
+is_closed: BOOLEAN
+------------------
+
+Indicates whether this backend is closed.
+
+read_block
+----------
+
+Read next block from backend. If there are not enough bytes for a full block, an error should be reported.
+
+last_block: MANAGED_POINTER
+---------------------------
+
+Last block that was read. This block has to be of size `{TAR_CONST}.tar_block_size`.
+
+write_block (a_block: MANAGED_POINTER)
+--------------------------------------
+
+Write `a_block` to backend (starting at index 0 of `a_block').
+
+finalize
+--------
+
+Write end of archive indicator (two consecutive blocks of all zero bytes) and close backend.
