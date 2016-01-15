@@ -37,16 +37,3 @@ write_block_to_managed_pointer
 `write_block_to_managed_pointer (p: MANAGED_POINTER; a_pos: INTEGER)`
 
 Has to write the next block to `p` (writing should start at position `a_pos`). This feature has to increate `written_blocks` by one. In case the payload does not fill a whole block, it has to be padded to full block size (`{TAR_CONST}.tar_block_size`).
-
-Utility Features
-----------------
-When implementing the features listed above, the following utility features can be used.:
-
-### Padding
-To pad a block to some size, one can use `pad (p: MANAGED_POINTER; a_pos, n, INTEGER)`. It pads a given block `p` with `n` zero-bytes, starting from `a_pos`. If `n` is zero, nothing will be padded (but it is legal to call `pad` with `n = 0`).
-
-### End of Payload
-To determine whether the last payload block was written, one can compare `required_blocks` to `written_blocks`.
-
-### Bytes to Blocks
-The feature `needed_blocks (n: NATURAL_64): NATURAL_64` can be used to determine how many blocks are required to store `n` bytes.
