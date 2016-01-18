@@ -8,5 +8,6 @@
 * [[UNARCHIVER]]
 
 **Developer's Guide**
+* [[Introduction]]
 * [[Header Parsing]]
 * [[Header Writing]]
