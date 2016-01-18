@@ -6,3 +6,7 @@
 * [[STORAGE_BACKEND]]
 * [[ARCHIVABLE]]
 * [[UNARCHIVER]]
+
+**Developer's Guide**
+* [[Header Parsing]]
+* [[Header Writing]]
