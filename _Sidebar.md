@@ -9,5 +9,6 @@
 
 **Developer's Guide**
 * [[Introduction]]
+* [[Header Formats]]
 * [[Header Parsing]]
 * [[Header Writing]]
