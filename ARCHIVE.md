@@ -8,7 +8,25 @@ To create a new instance of the `ARCHIVE` class, the client has to use the `make
 
 To use the archiving mode, one has to use `open_archive` after creation. Then, one can add entries using `add_entries`. Once all entries are written, the user has to call `finalize`, which will cause the archive to write the end of archive indicator and then close itself.
 
+
 ### Unarchiving
 
 To use the unarchiving mode, one has to call `open_unarchive` after creation. Next, the client may register arbitrarily many `UNARCHIVER`s using `add_unarchiver`. Once all of them were added, the client may either use `unarchive`, which will then unarchive all entries at once and close the archive, or he can use `unarchive_next_entry`, until `unarchiving_finished` becomes `True`. In the latter case, the client has to close the archive himself by calling `close`. For each entry, `ARCHIVE` will use the *last* registered `UNARCHIVER` that is suitable for the corresponding entry (for more details see [[UNARCHIVER]]).
 
+### Error listening
+
+To listen to error that occur, one can register a callback using `ARCHIVE.register_error_callback`. One of the most simple examples (using `LOCALIZED_PRINTER`):
+
+```
+print_error (a_error: ERROR)
+        -- Print error to stderr
+    do
+        localized_print_error (a_error.string_representation)
+    end
+```
+
+and register this as callback:
+
+```
+the_archive.register_error_callback (agent print_error (?))
+```
