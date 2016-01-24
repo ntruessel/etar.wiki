@@ -9,6 +9,14 @@
 ### SKIP_UNARCHIVER
 `SKIP_UNARCHIVER` accepts all headers and skips their payload without doing anything. It is used as a fallback by `ARCHIVE`.
 
+### Usage
+Most often the user will use `UNARCHIVER` with `ARCHIVE`, this section shortly explains, how to properly use it otherwise:
+
+1. Check whether whether the payload to header can be unarchive using `can_unarchive`
+2. Initialize with header (`initialize`)
+3. If `unarchiving_finished` or `has_error` exit
+4. Pass next block to unachiver, using `unarchive_block`, goto 3
+
 ### Implementing a Custom UNARCHIVER
 To implement a custom `UNARCHIVER`, one has to implement the following features. Additionally one can find some custom `UNARCHIVER`s in the example directory (minipax's `HEADER_SAVE_UNARCHIVER` and tar_ls' `HEADER_PRINT_UNARCHIVER`). All features from [[TAR_UTILS]] can be used. Additionally every `UNARCHIVER` inherits from `ERROR_HANDLER` which makes it easy to report errors (compare [[Error Handling]]).
 
