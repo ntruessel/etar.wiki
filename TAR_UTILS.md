@@ -34,3 +34,29 @@ Set user id to `a_file` to `a_uid`. Silently exits in case of an error.
 `file_set_gid (a_file: FILE; a_gid: INTEGER)`
 
 Set group id to `a_file` to `a_gid`. Silently exits in case of an error.
+
+## Utilities for headers and internal functions 
+### file_owner
+`file_owner (uid: INTEGER): STRING
+
+Convert a given uid to a username. Used internally for metadata setting and should not be used directly.
+
+### file_group
+`file_group (gid: INTEGER): STRING
+
+Convert a given gid to a group name. Used internally for metadata setting and should not be used directly.
+
+### checksum
+`checksum (p: MANAGED_POINTER; a_pos: INTEGER): NATURAL_64`
+
+Calculates the checksum of a header block in ustar format.
+
+### unify_utf_8_path
+`unify_utf_8_path (a_path: PATH): STRING_8`
+
+Turn given path to a uniform version: UTF-8 string representation with '/' as directory separators
+
+### unify_and_split_filename
+`unify_and_split_filename (a_path: PATH): TUPLE [filename_prefix: STRING_8; filename: STRING_8]`
+
+Unfiy given path and split it into prefix and filename (used for ustar headers).
