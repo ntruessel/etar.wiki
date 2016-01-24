@@ -1,6 +1,7 @@
 * [[Overview]]
 
 * [[Header Formats]]
+* [[Error handling]]
 
 * [[ARCHIVE]]
 * [[TAR_HEADER]]
