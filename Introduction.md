@@ -1,1 +1,0 @@
-This part of the wiki targets possible contributors and and provides further details about design choices, pax concepts and classes and features that are not documented in the usage guide.
