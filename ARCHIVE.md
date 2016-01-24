@@ -1,5 +1,3 @@
-The `ARCHIVE` class is the central piece of the etar library. It allows clients to manipulate archives.
-
 ### Initialization
 
 To create a new instance of the `ARCHIVE` class, the client has to use the `make` feature and provide a `STORAGE_BACKEND`, which will then be used to do I/O (reading and writing blocks). A client then can either open the archive for archiving or for unarchive. It is not possible to archive and unarchive simultaneously.
@@ -8,6 +6,7 @@ To create a new instance of the `ARCHIVE` class, the client has to use the `make
 
 To use the archiving mode, one has to use `open_archive` after creation. Then, one can add entries using `add_entries`. Once all entries are written, the user has to call `finalize`, which will cause the archive to write the end of archive indicator and then close itself.
 
+All entries are children of [[ARCHIVABLE]], for details about provided `ARCHIVABLE`s and how to write your own compare the linked page. 
 
 ### Unarchiving
 
