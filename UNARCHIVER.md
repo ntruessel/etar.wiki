@@ -13,7 +13,9 @@
 To implement a custom `UNARCHIVER`, one has to implement the following features. Additionally one can find some custom `UNARCHIVER`s in the example directory (minipax's `HEADER_SAVE_UNARCHIVER` and tar_ls' `HEADER_PRINT_UNARCHIVER`). All features from [[TAR_UTILS]] can be used. Additionally every `UNARCHIVER` inherits from `ERROR_HANDLER` which makes it easy to report errors (compare [[Error Handling]]).
 
 #### Creation Procedures
-All creation procedures have to call `default_create`. In case `default_create` is redefined, it has to be called using `Precursor`
+Every `UNARCHIVER` should redefine `default_create`. Remember to call `Precursor` to initialize all inherited stuff (e.g. the things from `ERROR_HANDLER`). Additionally one has to set the attribute `name` to a fitting value (e.g. "file to memory unarchiver" for an unarchiver that unarchives files to memory). `name` will be used when cascading errors to `ARCHVIVE`.
+
+Every creation procedure has to call `default_create` (or is `default_create` itself).
 
 #### required_blocks
 `required_blocks: INTEGER`
