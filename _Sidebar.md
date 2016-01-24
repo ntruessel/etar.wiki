@@ -4,7 +4,7 @@
 
 * [[General Information about Archives]]
 * [[Header Formats]]
-* [[Error handling]]
+* [[Error Handling]]
 
 ***
 
