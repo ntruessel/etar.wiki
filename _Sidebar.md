@@ -10,4 +10,3 @@
 **Developer's Guide**
 * [[Introduction]]
 * [[Header Formats]]
-* [[Design]]
