@@ -1,0 +1,26 @@
+`TAR_HEADER_PARSER` is a common ancestor for classes that are able to parse tar headers. etar provides two effective implementations: `USTAR_HEADER_PARSER` and `PAX_HEADER_PARSER` for the ustar and pax format.
+
+### Implementing a custom header parser
+To implement a custom header parser, one has to implement the following features:
+
+#### parse_block
+`parse_block (a_block: MANAGED_POINTER; a_pos: INTEGER)`
+
+This feature takes a block and parses it according to the header format. If the block is finished, `parsing_finished` has to be set to true, and `last_parsed_header` has to contain the result of the parsing step.
+
+#### Utilities
+To implement a custom header parser one can use the following utilities:
+
+##### next_block_string
+`next_block_string (a_block: MANAGED_POINTER; a_pos, a_length: INTEGER): STRING`
+
+Returns the next string in `a_block`, staring at `a_pos`. A string is an arbitrary sequence of characters different to '%U' (stops at first '%U') with length at most `a_length`
+
+##### TAR_UTILS
+`TAR_HEADER_PARSER` does not inherit from `TAR_UTILS`. If you want to use its utilities, you have to inherit from it.
+
+#### Errors
+As `TAR_HEADER_PARSER` inherits from `ERROR_HANDLER` one can report errors using `report_new_error` (compare [[Error Handling]]).
+
+### Possible limitations
+Currently there is nothing like a `can_parse (a_block: MANAGED_POINTER; a_pos: INTEGER): BOOLEAN` feature, since for the two provided parsers, there is no need for it. However other header formats could make it necessary to implement such a feature.
