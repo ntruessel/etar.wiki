@@ -4,7 +4,7 @@
 `FILE_UNARCHIVER` accepts all header that have a typeflag for a regular file ('0' and '%U'). It will create a `RAW_FILE` and copy all payload blocks to it, until `size` bytes are written (`size` as given by the header). Additionally it will try to set the metadata according to the header information.
 
 ### DIRECTORY_UNARCHIVER
-`DIRECTORY_UNARCHIVER` accepts all headers that have the directory typeflag ('5'). It will creat a new directory and try to set the metadata according to the header.
+`DIRECTORY_UNARCHIVER` accepts all headers that have the directory typeflag ('5'). It will create a new directory and try to set the metadata according to the header.
 
 ### SKIP_UNARCHIVER
 `SKIP_UNARCHIVER` accepts all headers and skips their payload without doing anything. It is used as a fallback by `ARCHIVE`.
