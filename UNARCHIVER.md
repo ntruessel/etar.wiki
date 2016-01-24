@@ -10,7 +10,7 @@
 `SKIP_UNARCHIVER` accepts all headers and skips their payload without doing anything. It is used as a fallback by `ARCHIVE`.
 
 ### Implementing a Custom UNARCHIVER
-To implement a custom `UNARCHIVER`, one has to implement the following features. Additionally one can find some custom `UNARCHIVER`s in the example directory (minipax's `HEADER_SAVE_UNARCHIVER` and tar_ls' `HEADER_PRINT_UNARCHIVER`). All features from [[TAR_UTILS]] can be used.
+To implement a custom `UNARCHIVER`, one has to implement the following features. Additionally one can find some custom `UNARCHIVER`s in the example directory (minipax's `HEADER_SAVE_UNARCHIVER` and tar_ls' `HEADER_PRINT_UNARCHIVER`). All features from [[TAR_UTILS]] can be used. Additionally every `UNARCHIVER` inherits from `ERROR_HANDLER` which makes it easy to report errors (compare [[Error Handling]]).
 
 #### Creation Procedures
 All creation procedures have to call `default_create`. In case `default_create` is redefined, it has to be called using `Precursor`
