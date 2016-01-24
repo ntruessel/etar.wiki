@@ -6,7 +6,7 @@ To implement a custom header parser, one has to implement the following features
 #### parse_block
 `parse_block (a_block: MANAGED_POINTER; a_pos: INTEGER)`
 
-This feature takes a block and parses it according to the header format. If the block is finished, `parsing_finished` has to be set to true, and `last_parsed_header` has to contain the result of the parsing step.
+This feature takes a block and parses it according to the header format. If after this block, the whole header is parsed, `parsing_finished` has to be set to true, and `last_parsed_header` has to contain the result of the parsing step.
 
 #### Utilities
 To implement a custom header parser one can use the following utilities:
