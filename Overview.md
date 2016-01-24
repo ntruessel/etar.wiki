@@ -15,11 +15,6 @@ Header blocks contain metadata about the following payload blocks, like for exam
 
 and more. For a detailed description of the header format see [the corresponding section in the pax specification][posix08/pax-ustar header]
 
-
-### Errors
-
-TODO
-
 ### Utility Features
 
 When implementing custom `ARCHIVER`s and `UNARCHIVER`s one can use all features from `TAR_UTILS` (see [[TAR_UTILS]])
