@@ -1,9 +1,6 @@
-* [[Overview]]
-
-***
-
 * [[Header Formats]]
 * [[Error handling]]
+* [[General Information about Archives]]
 
 ***
 
