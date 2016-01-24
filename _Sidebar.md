@@ -6,5 +6,3 @@
 * [[ARCHIVABLE]]
 * [[UNARCHIVER]]
 * [[Header Formats]]
-
-* [[Introduction]]
