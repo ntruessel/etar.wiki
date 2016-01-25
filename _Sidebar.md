@@ -8,8 +8,8 @@
 
 ***
 
-* [[ERROR]]
 * [[ARCHIVE]]
+* [[ERROR]]
 * [[TAR_HEADER]]
 * [[TAR_HEADER_PARSER]]
 * [[TAR_HEADER_WRITER]]
