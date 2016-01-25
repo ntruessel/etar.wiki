@@ -1,6 +1,3 @@
-The etar library aims to add support for archiving to the Eiffel programming language. It currently supports the ustar and pax format.
-
-### Getting started
 To use the etar library, one does not have to know anything about the used formats. The following pieces of code illustrate, how an archive can be extracted and created:
 
 ```
