@@ -16,5 +16,23 @@ storage_backend.register_error_callback (agent report_error_with_parent ("Storag
 
 Like this errors cascade and generate a trace, which makes it easy to find out, where the error was reported.
 
-#### reporting errors
+#### Reporting Errors
 Probably the most comfortable way to report errors is `ERROR_HANDLER.report_new_error`, which will simply generate an `ERROR` for a given error message and report it. In case you want to build the `ERROR` object yourself, you can use `report_error` and if you want to automatically add a parent to a new error, you might want to use `report_error_with_parent`.
+
+#### Error listening
+
+To listen to error that occur, one can register a callback using `ERROR_HANDLER.register_error_callback`. One of the most simple examples (using `LOCALIZED_PRINTER`):
+
+```
+print_error (a_error: ERROR)
+        -- Print error to stderr
+    do
+        localized_print_error (a_error.string_representation)
+    end
+```
+
+and register this as callback:
+
+```
+some_error_handler.register_error_callback (agent print_error (?))
+```
