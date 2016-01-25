@@ -26,7 +26,7 @@ Returns the next string in `a_block`, staring at `a_pos`. A string is an arbitra
 `TAR_HEADER_PARSER` does not inherit from `TAR_UTILS`. If you want to use its utilities, you have to inherit from it.
 
 #### Errors
-As `TAR_HEADER_PARSER` inherits from `ERROR_HANDLER` one can report errors using `report_new_error` (compare [[Error Handling]]).
+As `TAR_HEADER_PARSER` inherits from `ERROR_HANDLER` one can report errors using `report_new_error` (compare [[ERROR]]).
 
 ### Possible limitations
 Currently there is nothing like a `can_parse (a_block: MANAGED_POINTER; a_pos: INTEGER): BOOLEAN` feature, since for the two provided parsers, there is no need for it. However other header formats could make it necessary to implement such a feature.
