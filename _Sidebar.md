@@ -5,10 +5,10 @@
 * [[General Information about Archives]]
 * [[Header Formats]]
 * [[Getting Started]]
-* [[Error Handling]]
 
 ***
 
+* [[ERROR]]
 * [[ARCHIVE]]
 * [[TAR_HEADER]]
 * [[TAR_HEADER_PARSER]]
