@@ -6,7 +6,7 @@ The etar library uses tar-style layout for its archives. This section contains a
 
 An archive ultimately is a series of blocks, each block consisting of 512 bytes. The last two blocks indicate the end of the archive and contain only zero bytes. All other blocks form entries. An entry consists of exactly one header block, followed by zero or more payload blocks. The exact number of payload blocks depends on the contents of the header block.
 
-Space for a schematic
+![Archive Schematic](archive.png)
 
 #### Header blocks
 
