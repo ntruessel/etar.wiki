@@ -1,9 +1,10 @@
-* [[Overview]]
+* [[Home]]
 
 ***
 
 * [[General Information about Archives]]
 * [[Header Formats]]
+* [[Getting Started]]
 * [[Error Handling]]
 
 ***
