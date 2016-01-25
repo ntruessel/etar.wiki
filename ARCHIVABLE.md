@@ -7,7 +7,7 @@ Everything that one wants to archive has to inherit from `ARCHIVABLE`, which pro
 `DIRECTORY_ARCHIVABLE` allows to archive a directory (without any contents). On creation, the client has to provide a `FILE` (!) for which `is_directory` holds.
 
 ### Implementing a Custom ARCHIVABLE
-To implement a custom `ARCHIVABLE`, one has to implement the following features. All features from [[TAR_UTILS]] can be used. Please note that `ARCHIVABLE`s are not supposed to report errors. In case you want to change this, you should change the base class `ARCHIVABLE` as well and add error redirection in `ARCHIVE.add_entry`.
+To implement a custom `ARCHIVABLE`, one has to implement the following features. All features from [[TAR_UTILS]] can be used. Please note that `ARCHIVABLE`s are not supposed to report errors.
 
 #### Creation Procedures
 There is nothing to consider for creation procedures.
