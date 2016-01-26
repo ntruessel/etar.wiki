@@ -20,7 +20,7 @@ This library is documented using this wiki. Use the sidebar to easily navigate t
 - Metadata restoring uses uid -> username lookup instead of username -> uid. There is a partial solution to this problem on the branch [externals](https://github.com/ntruessel/etar/tree/externals), but it only compiles on machines that have the `pwd.h` and `grp.h` headers (in particular it does not compile on windows).
 - When an archive named archive.tar contains an entry of a file named archive.tar and minipax is used to extract this file, the archive file is overwritten with the archived version (the entry) before it is fully extracted.
   
-### Further Work
+### Future Work
 Possible library extensions could be:
 - Add append mode to `ARCHIVE` that allows to append new entries to an existing archive.
 - Add support for more entry types (like links, sockets ...)
