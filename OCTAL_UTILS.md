@@ -1,5 +1,10 @@
 `OCTAL_UTILS` provides various utility functions to turn natural numbers (`NATURAL`) to strings and vice-versa. These functions are mainly used for ustar header writer and parser. Since most features are the same for different sized types (`NATURAL_16`, `NATURAL_32`, and `NATURAL_64`) this page only describes one of these and replaces the size with `XX`.
 
+### is_octal_formatted
+`is_octal_formatted (a_string: READABLE_STRING_8): BOOLEAN`
+
+Returns true iff the given string matches the following regex: `[0-7]*`
+
 ### is_octal_natural_XX_string
 `is_octal_natural_XX_string (a_string: READABLE_STRING_8): BOOLEAN`
 
