@@ -17,7 +17,7 @@ To implement a custom header writer, one has to implement the following features
 The amount of blocks that are required to write `active_header`
 
 #### writable
-`can_write (a_header: TAR_HEADER): BOOLEAN`
+`writable (a_header: TAR_HEADER): BOOLEAN`
 
 Indicate whether `a_header` can be written using this writer.
 
