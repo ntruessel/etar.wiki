@@ -30,8 +30,8 @@ Every creation procedure has to call `default_create` (or is `default_create` it
 
 Has to return the number of blocks that are required to unarchive the payload that belongs to this header.
 
-#### can_unarchive
-`can_unarchive (a_header: TAR_HEADER): BOOLEAN`
+#### unarchivable
+`unarchivable (a_header: TAR_HEADER): BOOLEAN`
 
 Indicates whether `a_header` can be unarchived by this `UNARCHIVER`. This is the function, `ARCHIVABLE` uses to determine, which `UNARCHIVER` to use.
 
