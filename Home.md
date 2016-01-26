@@ -9,7 +9,7 @@ etar supports creating and extracting archives. Currently the ustar and pax arch
 However, etar was designed to be as extensible as possible, allowing both contributors and users to add support for new archive formats, payload types (e.g. symlinks and hardlinks), and storage backends (e.g. in-memory, compressed files) quite easily. For further information check the pages [[ARCHIVABLE]] and [[UNARCHIVER]] for new payload types,  [[TAR_HEADER_PARSER]] and [[TAR_HEADER_WRITER]] for new archive formats, and [[STORAGE_BACKEND]] for new storage possibilities.
 
 ### Documentation
-This library is documented using this Wiki. Use the sidebar to easily navigate to different topics. A good starting point would be [[Getting Started]] or [[ARCHIVE]]. [[General Information about Archives]] and [[Header Formats]] do contain more background information, in case you want to learn more about tar in general.
+This library is documented using this wiki. Use the sidebar to easily navigate to different topics. A good starting point would be [[Getting Started]] or [[ARCHIVE]]. [[General Information about Archives]] and [[Header Formats]] do contain more background information, in case you want to learn more about tar in general.
 
 ### Issues
 - Improve test coverage
