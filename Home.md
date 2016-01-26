@@ -8,5 +8,21 @@ etar supports creating and extracting archives. Currently the ustar and pax arch
 
 However, etar was designed to be as extensible as possible, allowing both contributors and users to add support for new archive formats, payload types (e.g. symlinks and hardlinks), and storage backends (e.g. in-memory, compressed files) quite easily. For further information check the pages [[ARCHIVABLE]] and [[UNARCHIVER]] for new payload types,  [[TAR_HEADER_PARSER]] and [[TAR_HEADER_WRITER]] for new archive formats, and [[STORAGE_BACKEND]] for new storage possibilities.
 
+### Issues
+- Improve test coverage
+- Improve test style:
+  Currently most tests nearly have the same code, so there is a lot of code duplication within the testcases.
+- `ARCHIVABLE` tests use machine dependent metadata:
+  Tests for `DIRECTORY_ARCHIVABLE` and `FILE_ARCHIVABLE` use hard-coded metadata which causes them to fail if cloned from GitHub and executed on different machines than the one the tests were written on.
+- Metadata restoring uses uid -> username lookup instead of username -> uid. There is a partial solution to this problem on the branch [externals](https://github.com/ntruessel/etar/tree/externals), but it only compiles on machines that have the `pwd.h` and `grp.h` headers (in particular it does not compile on windows).
+  
+### Further Work
+Possible library extensions could be:
+- Add append mode to `ARCHIVE` that allows to append new entries to an existing archive.
+- Add support for more entry types (like links, sockets ...)
+- Add more storage backends (e.g. compressed files, in-memory ...)
+
+In case you want to work on some of these proposals (or something different) feel free to add an issue and/or submit PR.
+
 ### Resources
 - pax specification: http://pubs.opengroup.org/onlinepubs/9699919799/utilities/pax.html
