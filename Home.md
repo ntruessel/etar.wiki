@@ -18,6 +18,7 @@ This library is documented using this Wiki. Use the sidebar to easily navigate t
 - `ARCHIVABLE` tests use machine dependent metadata:
   Tests for `DIRECTORY_ARCHIVABLE` and `FILE_ARCHIVABLE` use hard-coded metadata which causes them to fail if cloned from GitHub and executed on different machines than the one the tests were written on.
 - Metadata restoring uses uid -> username lookup instead of username -> uid. There is a partial solution to this problem on the branch [externals](https://github.com/ntruessel/etar/tree/externals), but it only compiles on machines that have the `pwd.h` and `grp.h` headers (in particular it does not compile on windows).
+- When an archive named archive.tar contains an entry of a file named archive.tar and minipax is used to extract this file, the archive file is overwritten with the archived version (the entry) before it is fully extracted.
   
 ### Further Work
 Possible library extensions could be:
