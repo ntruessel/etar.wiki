@@ -6,7 +6,7 @@ Each `ERROR` object has a message and an optional parent (used for generating tr
 
 ### ERROR_HANDLER
 
-Error handlers allow to report errors and to register arbitrary callbacks that are called when errors are reported. In etar, all classes that may report errors inherit from `ERROR_HANDLER` and report the errors using `report_error`, `report_new_error` or `report_error_with_parent`. If an attribute of a new class may report errors, the class should inherit form `ERROR_HANDLER` as well, and registers itself as a callback:
+Error handlers allow to report errors and to register arbitrary callbacks that are called when errors are reported. In etar, all classes that may report errors inherit from `ERROR_HANDLER` and report the errors using `report_error`, `report_new_error` or `report_error_with_parent`. If an attribute of a new class may report errors, the class should inherit form `ERROR_HANDLER` as well and register itself as a callback:
 
 (from `ARCHIVE.default_create`)
 ```
