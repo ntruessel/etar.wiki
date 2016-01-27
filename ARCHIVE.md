@@ -10,7 +10,7 @@ All entries are children of [[ARCHIVABLE]], for details about provided `ARCHIVAB
 
 ### Unarchiving
 
-To use the unarchiving mode, one has to call `open_unarchive` after creation. Next, the client may register arbitrarily many `UNARCHIVER`s using `add_unarchiver`. Once all of them were added, the client may either use `unarchive`, which will then unarchive all entries at once and close the archive, or he can use `unarchive_next_entry`, until `unarchiving_finished` becomes `True`. In the latter case, the client has to close the archive himself by calling `close`. For each entry, `ARCHIVE` will use the *last* registered `UNARCHIVER` that is suitable for the corresponding entry (for further information and details about implementing your own `UNARCHIVER` see [[UNARCHIVER]]).
+To use the unarchiving mode, the user may first register arbitrarily many `UNARCHIVER`s using `add_unarchiver`. Once all of them were added, `open_unarchive` opens the archive for unarchiving. Note that once the archive is opened, no more `UNARCHIVER`s can be added. Next, the client may either use `unarchive`, which will then unarchive all entries at once and close the archive, or he can use `unarchive_next_entry`, until `unarchiving_finished` becomes `True`. In the latter case, the client has to close the archive himself by calling `close`. For each entry, `ARCHIVE` will use the *last* registered `UNARCHIVER` that is suitable for the corresponding entry (for further information and details about implementing your own `UNARCHIVER` see [[UNARCHIVER]]).
 
 ### Errors
 As `ARCHIVE` inherits from `ERROR_HANDLER`, it's pretty easy to register error callbacks as described in [[ERROR]]
