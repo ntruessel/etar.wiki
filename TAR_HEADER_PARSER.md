@@ -1,7 +1,7 @@
 `TAR_HEADER_PARSER` is a common ancestor for classes that are able to parse tar headers. etar provides two effective implementations: `USTAR_HEADER_PARSER` and `PAX_HEADER_PARSER` for the ustar and pax format respectively. Since `PAX_HEADER_PARSER` can do everything `USTAR_HEADER_PARSER` can (plus more), it is discouraged to use `USTAR_HEADER_PARSER` directly. However, `USTAR_HEADER_PARSER` can be a valuable building block for more advanced header formats.
 
 ### Usage
-Most users will most likely not have to use `TAR_HEADER_PARSER` directly, but this section shortly explains how it is properly used.
+Most users won't have to use `TAR_HEADER_PARSER` directly, but this section shortly explains how it is properly used.
 
 1. parse new block of header using `parse_block`
 2. Unless `parsing_finished` holds, goto 1.
