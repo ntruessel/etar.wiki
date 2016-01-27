@@ -2,7 +2,7 @@ Parts of the etar library may report errors (mostly caused by corrupted files). 
 
 ### ERROR
 
-Each `ERROR` object has a message and an optional parent (used for generating traces for the error). They can be created by either using `make` or `make_with_parent`.
+Each `ERROR` object has a message and an optional parent (used for generating traces). They can be created by either using `make` or `make_with_parent`.
 
 ### ERROR_HANDLER
 
