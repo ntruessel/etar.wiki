@@ -25,4 +25,4 @@ Has to return a `TAR_HEADER` suitable for the archivable type and the payload.
 #### write_block_to_managed_pointer
 `write_block_to_managed_pointer (p: MANAGED_POINTER; a_pos: INTEGER)`
 
-Has to write the next block to `p` (writing should start at position `a_pos`). This feature has to increate `written_blocks` by one. In case the payload does not fill a whole block, it has to be padded to full block size (`{TAR_CONST}.tar_block_size`).
+Has to write the next block to `p` (writing should start at position `a_pos`). This feature has to increate `written_blocks` by one. In case the payload does not fill a whole block, it has to be padded to full block size (`{TAR_CONST}.tar_block_size`), you might want to use `TAR_UTILS.pad_block` for this.
