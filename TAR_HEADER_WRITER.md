@@ -3,7 +3,7 @@
 ### Usage
 Most users will most likely not have to use `TAR_HEADER_WRITER` directly, but this section shortly explains how it is properly used.
 
-1. Check whether the header can be written using `can_write`
+1. Check whether the header can be written using `writable`
 2. Set new header to write using `set_active_header`
 3. If `finished_writing` holds, exit
 4. Write next block using `write_block_to_managed_pointer` or `write_block_to_new_managed_pointer`, goto 3
