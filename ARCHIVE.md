@@ -1,6 +1,6 @@
 ### Initialization
 
-To create a new instance of the `ARCHIVE` class, the client has to use the `make` feature and provide a `STORAGE_BACKEND`, which will then be used to do I/O (reading and writing blocks). A client then can either open the archive for archiving or for unarchive. It is not possible to archive and unarchive simultaneously.
+To create a new instance of the `ARCHIVE` class, the client has to use the `make` feature and provide a `STORAGE_BACKEND`, which will then be used to do I/O (reading and writing blocks). A client then can either open the archive for archiving or for unarchiving. It is not possible to archive and unarchive simultaneously.
 
 ### Archiving
 
