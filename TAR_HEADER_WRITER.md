@@ -27,4 +27,4 @@ Indicate whether `a_header` can be written using this writer.
 Write next header block to `p` (starting at `a_pos`). This is the core feature and will probably require most work.
 
 #### Utilities
-All `TAR_HEADER_WRITER` descendants can use the `TAR_UTILS` features. It is not intended that any `TAR_HEADER_WRITER` reports errors.
+All `TAR_HEADER_WRITER` descendants can use the `TAR_UTILS` features. It is not intended that a `TAR_HEADER_WRITER` reports errors.
