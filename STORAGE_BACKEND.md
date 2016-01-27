@@ -34,18 +34,18 @@ Indicate whether the next two blocks contain the end of archive indicator (only 
 
 Indicate whether there is a block available in `last_block`. If an error occured this should be `False`.
 
-#### is_readable
-`is_readable: BOOLEAN`
+#### readable
+`readable: BOOLEAN`
 
 Indicates whether this backend can be read from. On error this has to return `False`.
 
-#### is_writable
-`is_writable: BOOLEAN`
+#### writable
+`writable: BOOLEAN`
 
 Indicates whether this backend can be written to. On error this has to return `False`.
 
-#### is_closed
-`is_closed: BOOLEAN`
+#### closed
+`closed: BOOLEAN`
 
 Indicates whether this backend is closed.
 
