@@ -20,7 +20,7 @@ To implement a custom header parser one can use the following utilities:
 ##### next_block_string
 `next_block_string (a_block: MANAGED_POINTER; a_pos, a_length: INTEGER): STRING`
 
-Returns the next string in `a_block`, staring at `a_pos`. A string is an arbitrary sequence of characters different to '%U' (stops at first '%U') with length at most `a_length`
+Returns the next string in `a_block`, starting at `a_pos`. A string is an arbitrary sequence of characters different to '%U' (stops at first '%U') with length at most `a_length`
 
 ##### TAR_UTILS
 `TAR_HEADER_PARSER` does not inherit from `TAR_UTILS`. If you want to use its utilities, you have to inherit from it.
