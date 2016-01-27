@@ -15,6 +15,8 @@ This library is documented using this wiki. Use the sidebar to easily navigate t
 - Improve test coverage
 - Improve test style:
   Currently most tests nearly have the same code, so there is a lot of code duplication within the testcases.
+- Currently Unicode support is not fully tested.
+-  `USTAR_HEADER_WRITER` allows UTF-8 strings (as opposed to [ISO/IEC 646:1991](https://en.wikipedia.org/wiki/ISO/IEC_646) only).
 - `ARCHIVABLE` tests use machine dependent metadata:
   Tests for `DIRECTORY_ARCHIVABLE` and `FILE_ARCHIVABLE` use hard-coded metadata which causes them to fail if cloned from GitHub and executed on different machines than the one the tests were written on.
 - Metadata restoring uses uid -> username lookup instead of username -> uid. There is a partial solution to this problem on the branch [externals](https://github.com/ntruessel/etar/tree/externals), but it only compiles on machines that have the `pwd.h` and `grp.h` headers (in particular it does not compile on Windows).
