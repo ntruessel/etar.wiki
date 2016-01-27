@@ -24,7 +24,7 @@ Indicate whether `a_header` can be written using this writer.
 #### write_block_to_managed_pointer
 `write_block_to_managed_pointer (p: MANAGED_POINTER; a_pos: INTEGER)`
 
-Write next header block to `p` (starting at `a_pos`). This is the core feature and will probably require most work.
+Write next header block to `p` (starting at `a_pos`). This is the core feature and will probably require most work. It has to increase `written_blocks` by one.
 
 #### Utilities
 All `TAR_HEADER_WRITER` descendants can use the `TAR_UTILS` features. It is not intended that a `TAR_HEADER_WRITER` reports errors.
