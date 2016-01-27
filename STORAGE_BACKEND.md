@@ -1,7 +1,7 @@
 `STORAGE_BACKEND` provides an unified interface for different storage methods an archive could use. Currently the only implementation is `FILE_STORAGE_BACKEND`, but one could add support for in-memory archives or compressed files as well.
 
 ### FILE_STOARGE_BACKEND
-This class provides support for archives that are stored on disk. A `FILE_STROAGE_BACKEND` intance is either created with `make_from_file` (providing a `FILE`) or with a filename, using `make_from_filename`. In case the referenced file does not exist, it will be created.
+This class provides support for archives that are stored on disk. A `FILE_STROAGE_BACKEND` intance is either created with `make_from_file` (providing a `FILE`), with a filename using `make_from_filename`, or with a path using `make_from_path`. In case the referenced file does not exist, it will be created.
 
 ### Implementing a custom STORAGE_BACKEND
 To implement a custom `STORAGE_BACKEND`, one has to implement the following features:
