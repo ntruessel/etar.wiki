@@ -12,7 +12,7 @@
 ### Usage
 Most often the user will use `UNARCHIVER` with `ARCHIVE`, this section shortly explains, how to properly use it otherwise:
 
-1. Check whether whether the payload to header can be unarchive using `can_unarchive`
+1. Check whether whether the payload to header can be unarchive using `unarchivable`
 2. Initialize with header (`initialize`)
 3. If `unarchiving_finished` or `has_error` exit
 4. Pass next block to unachiver, using `unarchive_block`, goto 3
